@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>SIAVAC ID Badge</title>
+<title>SIAVAC - ID Badge Ajan</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
@@ -13,12 +13,15 @@
 body{
 background:#ddd;
 font-family:Arial;
-padding:20px;
+padding:10px;
+}
+
+.container{
+max-width:400px;
+margin:auto;
 }
 
 .card{
-width:350px;
-margin:auto;
 background:#fff;
 border-radius:12px;
 overflow:hidden;
@@ -55,33 +58,29 @@ border:2px solid #003366;
 object-fit:cover;
 }
 
-/* INFO */
-.info{
+/* INPUT STYLE */
+.form{
 padding:10px 15px;
 }
 
-.info label{
+label{
 font-size:11px;
 color:#555;
+display:block;
+margin-top:8px;
 }
 
-.info div{
+input{
+width:100%;
+padding:8px;
+border:1px solid #aaa;
+border-radius:6px;
 font-size:14px;
-margin-bottom:8px;
-font-weight:bold;
-}
-
-/* FOOTER */
-.footer{
-background:#f1f1f1;
-padding:10px;
-text-align:center;
-font-size:11px;
 }
 
 /* BUTTON */
 button{
-margin-top:20px;
+margin-top:15px;
 width:100%;
 padding:12px;
 background:#003366;
@@ -96,15 +95,20 @@ button:hover{
 background:#0050a5;
 }
 
+/* PRINT */
+@media print{
+button{display:none}
+}
+
 </style>
 
 </head>
 
 <body>
 
-<div id="pdf">
+<div class="container">
 
-<div class="card">
+<div id="badge" class="card">
 
 <div class="header">
 <h1>SIAVAC</h1>
@@ -116,56 +120,79 @@ background:#0050a5;
 <img src="https://i.ibb.co/zTz2rrh8/sketch-1782265870898.jpg">
 </div>
 
-<div class="info">
+<div class="form">
 
-<label>Non konplè</label>
-<div>_____________________</div>
+<label>Non Konplè</label>
+<input type="text" id="name" placeholder="Ekri non ou">
 
 <label>ID Ajan</label>
-<div>SIAVAC-INV-0001</div>
+<input type="text" id="id" placeholder="SIAVAC-INV-0001">
 
 <label>Fonksyon</label>
-<div>Ajan Ankètè</div>
+<input type="text" id="role" value="Ajan Ankètè">
 
 <label>Telefòn</label>
-<div>_____________________</div>
+<input type="text" id="phone" placeholder="Nimewo ou">
 
 <label>Dat Emisyon</label>
-<div>____ / ____ / 2026</div>
-
-</div>
-
-<div class="footer">
-Dokiman sa se pwopriyete SIAVAC<br>
-Si yo jwenn li, rele administrasyon
-</div>
+<input type="date" id="date">
 
 </div>
 
 </div>
 
-<button onclick="downloadPDF()">📄 Telechaje ID Badge</button>
+<button onclick="generatePDF()">📄 Telechaje Badge PDF</button>
+
+</div>
 
 <script>
-function downloadPDF(){
+function generatePDF(){
 
-const element = document.getElementById("pdf");
+// ranplase input yo nan vizyèl la
+document.getElementById("badge").innerHTML = `
+<div class="header">
+<h1>SIAVAC</h1>
+<p>Service Intelligence AntiVol AntiCrime</p>
+<p><b>ID BADGE AJAN ANKÈTÈ</b></p>
+</div>
+
+<div class="photo">
+<img src="https://i.ibb.co/zTz2rrh8/sketch-1782265870898.jpg">
+</div>
+
+<div style="padding:10px 15px;font-size:14px">
+
+<label>Non Konplè</label>
+<div>${document.getElementById('name').value}</div>
+
+<label>ID Ajan</label>
+<div>${document.getElementById('id').value}</div>
+
+<label>Fonksyon</label>
+<div>${document.getElementById('role').value}</div>
+
+<label>Telefòn</label>
+<div>${document.getElementById('phone').value}</div>
+
+<label>Dat Emisyon</label>
+<div>${document.getElementById('date').value}</div>
+
+</div>
+
+<div style="background:#f1f1f1;padding:10px;text-align:center;font-size:11px">
+Dokiman SIAVAC - Ajan Ofisyèl
+</div>
+`;
+
+const element = document.getElementById("badge");
 
 html2pdf().set({
 margin:0.3,
-filename:'SIAVAC_ID_Badge_Ajan.pdf',
+filename:'SIAVAC_ID_Badge.pdf',
 image:{type:'jpeg',quality:1},
-html2canvas:{
-scale:3,
-useCORS:true
-},
-jsPDF:{
-unit:'mm',
-format:'a6',
-orientation:'portrait'
-}
+html2canvas:{scale:3,useCORS:true},
+jsPDF:{unit:'mm',format:'a6',orientation:'portrait'}
 }).from(element).save();
-
 }
 </script>
 
